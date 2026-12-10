@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------
- * Sub    : 도토리 기재기
+ * Sub    : 도토리 키재기
  * Date   : 2026-12-09
  * Link   :
  * Level  :
@@ -16,8 +16,10 @@ const fs = require("fs");
 
 const filePath = fs.existsSync("./input_test.txt") ? "./input_test.txt" : 0;
 
-const input = fs.readFileSync(filePath, "utf-8").trim().split(/\n+/);
-
+const input = fs
+  .readFileSync(filePath, "utf-8")
+  .trim()
+  .split(/\r?\n+/);
 /**
  * 입력 줄을 순서대로 읽어 문제 데이터를 파싱한다.
  *
