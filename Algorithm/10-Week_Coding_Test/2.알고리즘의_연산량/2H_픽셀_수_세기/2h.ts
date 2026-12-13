@@ -32,14 +32,12 @@ const filePath: string = fs.existsSync("./input1.txt")
   ? "./input1.txt"
   : "/dev/stdin";
 
-const input: string[] = fs
-  .readFileSync(filePath, "utf-8")
-  .trim()
-  .split(/\r?\n+/);
+const input: string = fs.readFileSync(filePath, "utf-8");
 
 type InputData = { radii: number[] };
 
-const getInputData = (lines: string[]): InputData => {
+const getInputData = (input: string): InputData => {
+  const lines: string[] = input.trim().split(/\r?\n+/);
   const t = Number(lines[0]);
   const radii = lines.slice(1, 1 + t).map(Number);
   return { radii };
@@ -81,6 +79,5 @@ const printResult = (result: unknown): void => {
 /* 🚀 Run Program */
 (() => {
   const data = getInputData(input);
-  const result = solution(data);
-  printResult(result);
+  printResult(solution(data));
 })();
