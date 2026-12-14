@@ -28,11 +28,11 @@
 import * as fs from "fs";
 
 /* 📥 Input */
-const filePath: string = fs.existsSync("./input1.txt")
+const path: string | number = fs.existsSync("./input1.txt")
   ? "./input1.txt"
-  : "/dev/stdin";
+  : 0;
 
-const input: string = fs.readFileSync(filePath, "utf-8");
+const input: string = fs.readFileSync(path, "utf-8");
 
 type InputData = { radius: number[] };
 
