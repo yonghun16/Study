@@ -34,46 +34,32 @@ const filePath: string = fs.existsSync("./input1.txt")
 
 const input: string = fs.readFileSync(filePath, "utf-8");
 
-type InputData = { radii: number[] };
+type InputData = { radius: number[] };
 
 const getInputData = (input: string): InputData => {
   const lines: string[] = input.trim().split(/\r?\n+/);
   const t = Number(lines[0]);
-  const radii = lines.slice(1, 1 + t).map(Number);
-  return { radii };
+  const radius = lines.slice(1, 1 + t).map(Number);
+  return { radius };
 };
 
 /* ⚙️ Logic */
-// 정수 제곱근: floor(sqrt(v))를 구한다. 부동소수점 오차를 보정한다.
-const isqrt = (v: number): number => {
-  let s = Math.floor(Math.sqrt(v));
-  while (s * s > v) s--;
-  while ((s + 1) * (s + 1) <= v) s++;
-  return s;
-};
-
 // 반지름 r인 원이 덮는 픽셀 수
 const countPixels = (r: number): number => {
   const r2 = r * r;
   let quarter = 0;
   for (let a = 0; a < r; a++) {
-    quarter += isqrt(r2 - a * a - 1) + 1;
+    quarter += Math.floor(Math.sqrt(r2 - a * a - 1) + 1);
   }
   return 4 * quarter;
 };
 
-const solution = (data: InputData): string => {
-  const out: string[] = [];
-  data.radii.forEach((r, i) => {
-    out.push(`#${i + 1}`);
-    out.push(String(countPixels(r)));
-  });
-  return out.join("\n");
-};
+const solution = (data: InputData): number[] => data.radius.map(countPixels);
 
 /* 📤 Output */
-const printResult = (result: unknown): void => {
-  console.log(result);
+const printResult = (result: number[]): void => {
+  const resultLines = result.flatMap((ans, i) => [`#${i + 1}`, String(ans)]);
+  console.log(resultLines.join("\n"));
 };
 
 /* 🚀 Run Program */
