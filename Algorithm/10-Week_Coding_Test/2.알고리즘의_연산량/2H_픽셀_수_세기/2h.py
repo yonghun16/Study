@@ -30,12 +30,12 @@ import sys
 
 
 # 📥 Input
-def read_lines() -> list[bytes]:
-    path = "./input2.txt"
+def read_lines() -> list[str]:
+    path = "./input1.txt"
     if os.path.exists(path):
-        with open(path, "rb") as f:
+        with open(path, "r", encoding="utf-8") as f:
             return f.read().splitlines()
-    return sys.stdin.buffer.read().splitlines()
+    return sys.stdin.read().splitlines()
 
 
 def get_input_data() -> tuple:
